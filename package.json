@@ -1,0 +1,74 @@
+{
+  "name": "@wc-toolkit/effect-ui-wrappers",
+  "version": "0.1.0",
+  "description": "Effect UI wrapper generator for web components using the Custom Elements Manifest (CEM).",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --dts --format cjs,esm",
+    "lint": "eslint 'src/**/*.ts'",
+    "lint:fix": "eslint 'src/**/*.ts' --fix",
+    "test": "vitest --run --passWithNoTests",
+    "release": "pnpm run build && changeset publish --access=public"
+  },
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wc-toolkit/effect-ui-wrappers.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wc-toolkit/effect-ui-wrappers/issues"
+  },
+  "homepage": "https://wc-toolkit.com/documentation/effect-ui-wrappers",
+  "devDependencies": {
+    "@changesets/cli": "^2.27.12",
+    "@eslint/js": "^9.19.0",
+    "@types/node": "^22.15.21",
+    "@wc-toolkit/cem-utilities": "^1.5.5",
+    "custom-elements-manifest": "2.1.0",
+    "effect": "^4.2.1",
+    "eslint": "^9.19.0",
+    "eslint-config-prettier": "^10.0.1",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.21.0",
+    "vitest": "^3.0.4"
+  },
+  "dependencies": {
+    "@prettier/sync": "^0.6.1"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.1"
+  },
+  "keywords": [
+    "custom-elements",
+    "custom-elements-manifest",
+    "cem",
+    "web-components",
+    "effect",
+    "effect-ui",
+    "wrappers"
+  ],
+  "publishConfig": {
+    "provenance": true,
+    "access": "public"
+  }
+}

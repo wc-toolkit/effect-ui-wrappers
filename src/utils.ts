@@ -11,10 +11,7 @@ export function createOutDir(outDir: string) {
 export function saveFile(outDir: string, fileName: string, contents: string) {
   const outputPath = path.join(outDir, fileName);
 
-  fs.writeFileSync(
-    outputPath,
-    prettier.format(contents, { parser: "typescript", printWidth: 80 }),
-  );
+  fs.writeFileSync(outputPath, prettier.format(contents, { parser: "typescript", printWidth: 80 }));
 
   return outputPath;
 }

@@ -99,9 +99,7 @@ function parseObject(body: string): string {
     if (!match) return "Schema.Unknown";
 
     const [, , key, optional, value] = match;
-    const schema = optional
-      ? `Schema.optional(${parseType(value)})`
-      : parseType(value);
+    const schema = optional ? `Schema.optional(${parseType(value)})` : parseType(value);
     fields.push(`${isIdentifier(key) ? key : JSON.stringify(key)}: ${schema}`);
   }
 

@@ -62,30 +62,30 @@ The generated module imports the element's source module, so its `customElements
 
 The generator reads each member's `type.text` string and converts it to an Effect Schema. When the CEM includes a `parsedType` field (which framework plugins in `@wc-toolkit/cem-generator` generate using the TypeScript checker), the resolved type is used instead, so named types like `ButtonVariant` are expanded to their actual shape.
 
-| CEM type | Schema |
-| --- | --- |
-| `string`, `number`, `boolean` | `Schema.String`, `Schema.Number`, `Schema.Boolean` |
-| `'a' \| 'b'` | `Schema.Literals(["a", "b"])` |
-| `string[]`, `Array<T>` | `Schema.Array(...)` |
-| `T \| null` | `Schema.NullOr(...)` |
-| `{ a: string; b?: number }` | `Schema.Struct({ ... })` |
-| Event `CustomEvent<T>` or `{ ... }` | Schema for the event's `detail` |
-| Event with no detail | `Schema.Struct({})` |
-| Named type with `parsedType` | Schema derived from the resolved type |
-| Anything else | `Schema.Unknown` |
+| CEM type                            | Schema                                             |
+| ----------------------------------- | -------------------------------------------------- |
+| `string`, `number`, `boolean`       | `Schema.String`, `Schema.Number`, `Schema.Boolean` |
+| `'a' \| 'b'`                        | `Schema.Literals(["a", "b"])`                      |
+| `string[]`, `Array<T>`              | `Schema.Array(...)`                                |
+| `T \| null`                         | `Schema.NullOr(...)`                               |
+| `{ a: string; b?: number }`         | `Schema.Struct({ ... })`                           |
+| Event `CustomEvent<T>` or `{ ... }` | Schema for the event's `detail`                    |
+| Event with no detail                | `Schema.Struct({})`                                |
+| Named type with `parsedType`        | Schema derived from the resolved type              |
+| Anything else                       | `Schema.Unknown`                                   |
 
 ## Options
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `outdir` | `string` | `"./effect-ui"` | Output directory |
-| `modulePath` | `(className, tagName, cemModulePath?) => string` | CEM module path | Overrides the import path for each component |
-| `defaultExport` | `boolean` | `false` | Component classes are default exports |
-| `tagFormatter` | `(tagName, componentName) => string` | | Changes the rendered tag name |
-| `componentNameFormatter` | `(tagName, componentName) => string` | | Changes the generated export name |
-| `exclude` | `string[]` | `[]` | Class names to skip |
-| `debug` | `boolean` | `false` | Log progress |
-| `skip` | `boolean` | `false` | Skip generation |
+| Option                   | Type                                             | Default         | Description                                  |
+| ------------------------ | ------------------------------------------------ | --------------- | -------------------------------------------- |
+| `outdir`                 | `string`                                         | `"./effect-ui"` | Output directory                             |
+| `modulePath`             | `(className, tagName, cemModulePath?) => string` | CEM module path | Overrides the import path for each component |
+| `defaultExport`          | `boolean`                                        | `false`         | Component classes are default exports        |
+| `tagFormatter`           | `(tagName, componentName) => string`             |                 | Changes the rendered tag name                |
+| `componentNameFormatter` | `(tagName, componentName) => string`             |                 | Changes the generated export name            |
+| `exclude`                | `string[]`                                       | `[]`            | Class names to skip                          |
+| `debug`                  | `boolean`                                        | `false`         | Log progress                                 |
+| `skip`                   | `boolean`                                        | `false`         | Skip generation                              |
 
 ## Limitations
 

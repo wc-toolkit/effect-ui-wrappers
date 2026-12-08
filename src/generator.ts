@@ -1,9 +1,5 @@
 import path from "path";
-import {
-  getAllComponents,
-  toPascalCase,
-  type Component,
-} from "@wc-toolkit/cem-utilities";
+import { getAllComponents, toPascalCase, type Component } from "@wc-toolkit/cem-utilities";
 import type { ClassField, Package } from "custom-elements-manifest";
 import { eventDetailToSchema, isIdentifier, typeToSchema } from "./schema.js";
 import { createOutDir, saveFile } from "./utils.js";
@@ -62,10 +58,7 @@ export function generateEffectUiWrappers(
     config.outdir!,
     "index.ts",
     components
-      .map(
-        (component) =>
-          `export * from './${getFormattedComponentName(component)}.js';`,
-      )
+      .map((component) => `export * from './${getFormattedComponentName(component)}.js';`)
       .join("\n"),
   );
 
@@ -83,19 +76,13 @@ function isCssOnlyComponent(component: Component) {
 function getFormattedComponentName(component: Component) {
   return (
     config.componentNameFormatter?.(component.tagName!, component.name) ||
-    (isCssOnlyComponent(component)
-      ? toPascalCase(component.tagName!)
-      : component.name)
+    (isCssOnlyComponent(component) ? toPascalCase(component.tagName!) : component.name)
   );
 }
 
 function getModulePath(component: Component): string {
   if (config.modulePath instanceof Function) {
-    return config.modulePath(
-      component.name,
-      component.tagName!,
-      component.modulePath,
-    );
+    return config.modulePath(component.name, component.tagName!, component.modulePath);
   }
 
   if (!component.modulePath) {
@@ -136,7 +123,10 @@ function getProperties(component: Component): ClassField[] {
   ) ?? []) as ClassField[];
 }
 
-function getTypeText(member: { type?: { text?: string }; parsedType?: { text?: string } }): string | undefined {
+function getTypeText(member: {
+  type?: { text?: string };
+  parsedType?: { text?: string };
+}): string | undefined {
   return member.parsedType?.text ?? member.type?.text;
 }
 
@@ -149,12 +139,10 @@ function getComponentTemplate(component: Component, cssOnly: boolean) {
   const tagName = config.tagFormatter?.(component.tagName!, component.name) ?? component.tagName;
 
   const properties = getProperties(component).map(
-    (member) =>
-      `${propertyKey(member.name)}: ${typeToSchema(getTypeText(member))},`,
+    (member) => `${propertyKey(member.name)}: ${typeToSchema(getTypeText(member))},`,
   );
   const events = getEvents(component).map(
-    (event) =>
-      `${propertyKey(event.name)}: ${eventDetailToSchema(getTypeText(event))},`,
+    (event) => `${propertyKey(event.name)}: ${eventDetailToSchema(getTypeText(event))},`,
   );
 
   const imports = cssOnly

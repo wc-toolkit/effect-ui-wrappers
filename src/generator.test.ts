@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { generateEffectUiWrappers } from "./generator";
 import { eventDetailToSchema, typeToSchema } from "./schema";
 
@@ -108,19 +108,15 @@ describe("generateEffectUiWrappers", () => {
     expect(output).toContain('import { Html } from "effect/ui/html";');
     expect(output).toContain('import "../dist/src/my-button.js";');
     expect(output).toContain("MyButton as MyButtonElement");
-    expect(output).toContain('export const MyButton = Html.customElement({');
+    expect(output).toContain("export const MyButton = Html.customElement({");
     expect(output).toContain('tag: "my-button"');
-    expect(output).toContain(
-      'variant: Schema.Literals(["primary", "secondary"])',
-    );
+    expect(output).toContain('variant: Schema.Literals(["primary", "secondary"])');
     expect(output).toContain("count: Schema.Number");
     expect(output).toContain("config: Schema.Struct({");
     expect(output).toContain("label: Schema.String,");
     expect(output).toContain("size: Schema.optional(Schema.Number),");
-    expect(output).toContain(
-      '"my-click": Schema.Struct({ clickCount: Schema.Number })',
-    );
-    expect(output).toContain('ready: Schema.Struct({})');
+    expect(output).toContain('"my-click": Schema.Struct({ clickCount: Schema.Number })');
+    expect(output).toContain("ready: Schema.Struct({})");
     expect(output).not.toContain("secret");
     expect(output).not.toContain("id:");
   });
@@ -144,7 +140,7 @@ describe("generateEffectUiWrappers", () => {
 
     const output = fs.readFileSync(path.join(outdir, "ZdFlex.ts"), "utf8");
     expect(output).toContain("export type ZdFlexElement = HTMLElement;");
-    expect(output).not.toContain("import \"");
+    expect(output).not.toContain('import "');
     expect(output).toContain('tag: "zd-flex"');
   });
 
@@ -162,9 +158,7 @@ describe("generateEffectUiWrappers", () => {
   it("throws when a component has no module path and no modulePath option", () => {
     const noPath = structuredClone(manifest);
     noPath.modules[0].path = undefined as unknown as string;
-    expect(() => generateEffectUiWrappers(noPath, { outdir })).toThrow(
-      /no module path/,
-    );
+    expect(() => generateEffectUiWrappers(noPath, { outdir })).toThrow(/no module path/);
   });
 
   it("does nothing when skip is set", () => {
@@ -194,9 +188,7 @@ describe("typeToSchema", () => {
   });
 
   it("falls back to Unknown for object members it cannot read", () => {
-    expect(typeToSchema("{ fn: () => void }")).toBe(
-      "Schema.Struct({ fn: Schema.Unknown })",
-    );
+    expect(typeToSchema("{ fn: () => void }")).toBe("Schema.Struct({ fn: Schema.Unknown })");
   });
 });
 

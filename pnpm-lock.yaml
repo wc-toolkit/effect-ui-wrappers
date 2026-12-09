@@ -30,9 +30,6 @@ importers:
       '@types/node':
         specifier: ^22.15.21
         version: 22.20.7
-      '@wc-toolkit/cem-generator':
-        specifier: ^0.2.10
-        version: 0.2.10
       '@wc-toolkit/cem-utilities':
         specifier: ^1.5.5
         version: 1.6.0
@@ -819,12 +816,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@wc-toolkit/cem-generator-utils@0.1.8':
-    resolution: {integrity: sha512-5GL/PhRI3YPoA/KiekYOwaWRfwLRQ6Bw3urVqrqJKXhxSx1vCg0NsA97qLbXmnP1iknrCe1pqO9lYmntVXJKRQ==}
-
-  '@wc-toolkit/cem-generator@0.2.10':
-    resolution: {integrity: sha512-CtPmduY6ex5eLW6aXJ1BkgTAZ6ZGsxbJfJatIkZqZd9XctbD6EQ+cHUl7jKmO6RXxtW8q8QQENp9HUSQBm8N8Q==}
-
   '@wc-toolkit/cem-utilities@1.6.0':
     resolution: {integrity: sha512-zT1AWP34TPM33Li7axrEWH2b3tNomivJt+RovDlT7egWRaN02h3Jbx392s17NjAElc19ZDviVycwi/miQ9Hq6Q==}
 
@@ -1400,11 +1391,6 @@ packages:
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -2082,16 +2068,6 @@ snapshots:
   '@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0':
     optional: true
 
-  '@wc-toolkit/cem-generator-utils@0.1.8':
-    dependencies:
-      typescript: 6.0.3
-
-  '@wc-toolkit/cem-generator@0.2.10':
-    dependencies:
-      '@wc-toolkit/cem-generator-utils': 0.1.8
-      postcss: 8.5.34
-      typescript: 6.0.3
-
   '@wc-toolkit/cem-utilities@1.6.0': {}
 
   '@yuku-toolchain/darwin-arm64@0.29.0':
@@ -2587,8 +2563,6 @@ snapshots:
       '@tsrs/win32-x64': 7.1.0-beta.tsrs7
 
   typescript@5.9.3: {}
-
-  typescript@6.0.3: {}
 
   undici-types@6.21.0: {}
 

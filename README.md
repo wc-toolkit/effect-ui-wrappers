@@ -40,12 +40,6 @@ export default {
 };
 ```
 
-`@wc-toolkit/cem-generator` is an optional peer dependency. Install it in the project that uses the plugin:
-
-```sh
-npm install --save-dev @wc-toolkit/cem-generator
-```
-
 ### `effectUiAnalyzerWrapperPlugin`
 
 Add the plugin to a Custom Elements Manifest Analyzer config. It runs in the analyzer's package-link phase, after all modules have been analyzed. Run the analyzer with `custom-elements-manifest analyze` as usual.

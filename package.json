@@ -59,7 +59,6 @@
   "devDependencies": {
     "@changesets/cli": "^2.27.12",
     "@types/node": "^22.15.21",
-    "@wc-toolkit/cem-generator": "^0.2.10",
     "@wc-toolkit/cem-utilities": "^1.5.5",
     "custom-elements-manifest": "2.1.0",
     "effect": "^4.2.1",
@@ -68,12 +67,6 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "@wc-toolkit/cem-generator": "^0.2.10",
     "effect": "^4.2.1"
-  },
-  "peerDependenciesMeta": {
-    "@wc-toolkit/cem-generator": {
-      "optional": true
-    }
   }
 }

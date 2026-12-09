@@ -10,7 +10,7 @@ There are three ways to run the generator. Pick the one that matches how you alr
 
 - [`generateEffectUiWrappers`](#generateeffectuiwrappers): call it directly with a manifest object. Use this when you already have a `custom-elements.json` or build one yourself.
 - [`effectUiWrapperGeneratorPlugin`](#effectuiwrappergeneratorplugin): a `@wc-toolkit/cem-generator` plugin that runs after the CEM is generated.
-- [`effectUiWrapperPlugin`](#effectuiwrapperplugin): a Custom Elements Manifest Analyzer plugin that runs when the analyzer finishes.
+- [`effectUiAnalyzerWrapperPlugin`](#effectuianalyzerwrapperplugin): a Custom Elements Manifest Analyzer plugin that runs when the analyzer finishes.
 
 All three accept the same [options](#options) and write the same output.
 
@@ -46,16 +46,16 @@ export default {
 npm install --save-dev @wc-toolkit/cem-generator
 ```
 
-### `effectUiWrapperPlugin`
+### `effectUiAnalyzerWrapperPlugin`
 
 Add the plugin to a Custom Elements Manifest Analyzer config. It runs in the analyzer's package-link phase, after all modules have been analyzed. Run the analyzer with `custom-elements-manifest analyze` as usual.
 
 ```js
 // custom-elements-manifest.config.mjs
-import { effectUiWrapperPlugin } from "@wc-toolkit/effect-ui-wrappers";
+import { effectUiAnalyzerWrapperPlugin } from "@wc-toolkit/effect-ui-wrappers";
 
 export default {
-  plugins: [effectUiWrapperPlugin({ outdir: "./effect-ui" })],
+  plugins: [effectUiAnalyzerWrapperPlugin({ outdir: "./effect-ui" })],
 };
 ```
 

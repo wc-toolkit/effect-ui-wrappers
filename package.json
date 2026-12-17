@@ -51,7 +51,7 @@
     "lint:fix": "vp lint src --fix",
     "format:check": "vp fmt --check",
     "test": "vp test --run --passWithNoTests",
-    "release": "pnpm run build && changeset publish --access=public"
+    "release": "pnpm run build && changeset publish"
   },
   "dependencies": {
     "@prettier/sync": "^0.6.1"

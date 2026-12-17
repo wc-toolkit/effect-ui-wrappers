@@ -6,15 +6,11 @@ Generates [Effect UI](https://effect.website/docs/v4/api/effect/ui/html/Html) wr
 
 ## Usage
 
-There are three ways to run the generator. Pick the one that matches how you already produce your CEM:
-
-- [`generateEffectUiWrappers`](#generateeffectuiwrappers): call it directly with a manifest object. Use this when you already have a `custom-elements.json` or build one yourself.
-- [`effectUiWrapperGeneratorPlugin`](#effectuiwrappergeneratorplugin): a `@wc-toolkit/cem-generator` plugin that runs after the CEM is generated.
-- [`effectUiAnalyzerWrapperPlugin`](#effectuianalyzerwrapperplugin): a Custom Elements Manifest Analyzer plugin that runs when the analyzer finishes.
+There are three ways to run the generator. Pick the one that matches how you already produce your CEM.
 
 All three accept the same [options](#options) and write the same output.
 
-### `generateEffectUiWrappers`
+### Programmatically
 
 Call the function with a manifest and an options object. It reads the manifest, then writes the wrappers synchronously. Nothing is returned.
 
@@ -27,9 +23,9 @@ generateEffectUiWrappers(manifest, { outdir: "./effect-ui" });
 
 Use this in a build script or any Node.js code that already has the manifest loaded. Pass `skip: true` to turn generation off without removing the call, for example in a development build.
 
-### `effectUiWrapperGeneratorPlugin`
+### CEM Generator Plugin
 
-Add the plugin to a `cem-generator` config. It runs after the CEM is generated and validated, so the wrappers always match the final manifest. Run the generator with `cem generate` as usual.
+Add the plugin to a [Custom Elements Manifest Generator](https://cem-generator.wc-toolkit.com/) config. It runs after the CEM is generated and validated, so the wrappers always match the final manifest. Run the generator with `cem generate` as usual.
 
 ```js
 // cem-generator.config.mjs
@@ -40,9 +36,9 @@ export default {
 };
 ```
 
-### `effectUiAnalyzerWrapperPlugin`
+### CEM Analyzer Plugin
 
-Add the plugin to a Custom Elements Manifest Analyzer config. It runs in the analyzer's package-link phase, after all modules have been analyzed. Run the analyzer with `custom-elements-manifest analyze` as usual.
+Add the plugin to a [Custom Elements Manifest Analyzer](https://custom-elements-manifest.open-wc.org/analyzer/getting-started/) config. It runs in the analyzer's package-link phase, after all modules have been analyzed. Run the analyzer with `custom-elements-manifest analyze` as usual.
 
 ```js
 // custom-elements-manifest.config.mjs

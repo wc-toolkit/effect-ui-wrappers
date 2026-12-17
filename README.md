@@ -1,10 +1,18 @@
 # @wc-toolkit/effect-ui-wrappers
 
+![Effect UI wrappers for web components](./assets/wc-toolkit_effect-ui.png)
+
 Generates [Effect UI](https://effect.website/docs/v4/api/effect/ui/html/Html) wrappers for your web components from a Custom Elements Manifest (CEM). Each component becomes an `Html.customElement` binding with typed properties and events.
 
 ## Usage
 
-Programmatically, with a manifest:
+There are three ways to run the generator. Pick the one that matches how you already produce your CEM.
+
+All three accept the same [options](#options) and write the same output.
+
+### Programmatically
+
+Call the function with a manifest and an options object. It reads the manifest, then writes the wrappers synchronously. Nothing is returned.
 
 ```ts
 import manifest from "./custom-elements.json" with { type: "json" };
@@ -13,18 +21,37 @@ import { generateEffectUiWrappers } from "@wc-toolkit/effect-ui-wrappers";
 generateEffectUiWrappers(manifest, { outdir: "./effect-ui" });
 ```
 
-As a Custom Elements Manifest Analyzer plugin:
+Use this in a build script or any Node.js code that already has the manifest loaded. Pass `skip: true` to turn generation off without removing the call, for example in a development build.
+
+### CEM Generator Plugin
+
+Add the plugin to a [Custom Elements Manifest Generator](https://cem-generator.wc-toolkit.com/) config. It runs after the CEM is generated and validated, so the wrappers always match the final manifest. Run the generator with `cem generate` as usual.
 
 ```js
-// custom-elements-manifest.config.mjs
-import { effectUiWrapperPlugin } from "@wc-toolkit/effect-ui-wrappers";
+// cem-generator.config.mjs
+import { effectUiWrapperGeneratorPlugin } from "@wc-toolkit/effect-ui-wrappers";
 
 export default {
-  plugins: [effectUiWrapperPlugin({ outdir: "./effect-ui" })],
+  plugins: [effectUiWrapperGeneratorPlugin({ outdir: "./effect-ui" })],
 };
 ```
 
-Then use a wrapper in an Effect UI view. A binding is called with the view's `h`, and its properties and events are typed from the manifest:
+### CEM Analyzer Plugin
+
+Add the plugin to a [Custom Elements Manifest Analyzer](https://custom-elements-manifest.open-wc.org/analyzer/getting-started/) config. It runs in the analyzer's package-link phase, after all modules have been analyzed. Run the analyzer with `custom-elements-manifest analyze` as usual.
+
+```js
+// custom-elements-manifest.config.mjs
+import { effectUiAnalyzerWrapperPlugin } from "@wc-toolkit/effect-ui-wrappers";
+
+export default {
+  plugins: [effectUiAnalyzerWrapperPlugin({ outdir: "./effect-ui" })],
+};
+```
+
+### Using the generated wrappers
+
+Import a wrapper from the output directory and call it with the view's `h`. Its properties and events are typed from the manifest:
 
 ```ts
 import { Html } from "effect/ui/html";
@@ -42,7 +69,7 @@ export const view = (h: Html.H<Msg>) =>
 
 ## Generated output
 
-For each custom element, one `.ts` file is written to `outdir`, plus an `index.ts` barrel:
+For each custom element, one `.ts` file is written to `outdir`, named after the class (for example `MyButton.ts`). An `index.ts` barrel re-exports every wrapper, so you can import them all from one place.
 
 ```ts
 export const MyButton = Html.customElement({
@@ -92,7 +119,3 @@ The generator reads each member's `type.text` string and converts it to an Effec
 - Only public, non-static class fields become properties. Attributes with no matching field are not generated.
 - Properties that clash with reserved Effect builder names (such as `id`, `class`, `style`, `key`, `ref`, `children`) are skipped.
 - Generated files are TypeScript source and need `effect` at build time.
-
-## License
-
-MIT

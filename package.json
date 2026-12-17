@@ -1,6 +1,6 @@
 {
   "name": "@wc-toolkit/effect-ui-wrappers",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Effect UI wrapper generator for web components using the Custom Elements Manifest (CEM).",
   "keywords": [
     "cem",
